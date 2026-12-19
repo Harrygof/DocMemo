@@ -1,0 +1,25 @@
+You are analyzing a segment of a larger document. You will be provided with summaries for pages {START} to {END} (batch {BATCH_IDX} of {TOTAL_BATCHES} in total).
+
+Review the following page summaries for this segment:
+
+<page_summaries>
+{PAGE_SUMMARIES}
+</page_summaries>
+
+Your task is to identify the major thematic topics covered in this page range. This output will later be combined with analyses of other segments to produce a complete document structure.
+
+Guidelines:
+1. Identify distinct thematic transitions within this segment — where the content shifts from one topic to another.
+2. Group consecutive pages that cover the same theme into a single section entry.
+3. Use concise, descriptive topic labels (5-10 words each).
+4. If this segment appears to be a continuation of a topic from a previous segment, note that in your label (e.g., "Methodology (continued)").
+5. Do not speculate about content outside this page range.
+
+Output strictly in the following format. Do not include any text outside the tags:
+
+<local_structure>
+Pages X-Y: [section topic]
+Pages Y-Z: [section topic]
+...
+</local_structure>
+

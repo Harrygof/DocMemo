@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*.so
+.DS_Store
+.idea/
+.vscode/
+.venv/
+venv/
+.env
+
+# Secrets
+localkey
+*key
+
+# Runtime assets and generated artifacts
+data/
+models/
+outputs/
+results/
+embeddings/
+summaries/
+*.pt
+*.pth
+*.safetensors
+
+# Crash dumps and caches
+core
+core.*
+.cache/

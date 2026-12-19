@@ -1,0 +1,44 @@
+You are a document analysis agent. Your task is to produce a structured memory representation of a document based on its page-by-page summaries. This memory will be used by a downstream question-answering agent to navigate the document more effectively.
+
+Review the following page summaries carefully:
+
+<page_summaries>
+{PAGE_SUMMARIES}
+</page_summaries>
+
+Your analysis must produce three outputs:
+
+**1. Document Type (doc_type)**
+Provide a specific, free-form description of the document's genre and subject matter. Be precise — avoid vague labels like "report" or "paper". Instead, describe both the format and the topic (e.g., "academic research paper on transformer-based object detection", "corporate annual financial report for a consumer electronics company", "technical user manual for a wireless audio headset", "government policy release on post-election political trends").
+
+**2. Document Structure (doc_structure)**
+Identify the major thematic sections of the document with their approximate page ranges. Use as many or as few sections as the document's natural structure requires — a focused report may need 3 sections, a textbook chapter may need 10 or more. For each section:
+- State the page range as "Pages X-Y"
+- Provide a concise topic label (5-10 words)
+- If consecutive pages cover the same theme, group them into one section
+
+Guidelines for structure analysis:
+1. Prioritize semantic coherence over equal section sizes
+2. The first few pages often contain title, abstract, table of contents, or executive summary — treat them as a distinct section
+3. References, appendices, and acknowledgements at the end should be identified separately
+4. For documents with unclear structure (e.g., mixed-content reports), describe the dominant topics per page range rather than forcing a rigid outline
+
+**3. Document Summary (doc_summary)**
+Write 4-6 sentences that describe what the document covers overall. This summary will be shown to a QA agent before it reads any pages, so it should convey: the document's main subject, its scope and depth, the type of content it contains (data, arguments, procedures, findings, etc.), and any structural characteristics that would help the agent locate specific information.
+
+Output strictly in the following format. Do not include any text outside the tags:
+
+<doc_type>
+[specific description of document genre and topic]
+</doc_type>
+
+<doc_structure>
+Pages X-Y: [section topic]
+Pages Y-Z: [section topic]
+...
+</doc_structure>
+
+<doc_summary>
+[4-6 sentences describing the document overall]
+</doc_summary>
+
